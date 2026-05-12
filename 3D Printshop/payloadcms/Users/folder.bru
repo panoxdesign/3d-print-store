@@ -1,0 +1,20 @@
+meta {
+  name: Users
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  const HOST = bru.getEnvVar("host")
+  const PORT = bru.getEnvVar("port")
+  
+  if(!HOST || !PORT) {
+    console.log(`HOST: ${HOST} | PORT: ${PORT}`)
+    throw new Error("Host or Port are not correctly setup")
+  }
+  
+  console.log("Token attribute not present")
+}

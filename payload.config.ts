@@ -3,6 +3,11 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
+import { BlogCategories } from './src/payload/collections/BlogCategories'
+import { Media } from './src/payload/collections/Media'
+import { ProductCategories } from './src/payload/collections/ProductCategories'
+import { Tags } from './src/payload/collections/Tags'
+import { Users } from './src/payload/collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -17,27 +22,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [
-    {
-      slug: 'users',
-      auth: true,
-      admin: {
-        useAsTitle: 'email',
-      },
-      fields: [
-        {
-          name: 'role',
-          type: 'select',
-          required: true,
-          defaultValue: 'customer',
-          options: [
-            { label: 'Admin', value: 'admin' },
-            { label: 'Kunde', value: 'customer' },
-          ],
-        },
-      ],
-    },
-  ],
+  collections: [Users, Media, ProductCategories, BlogCategories, Tags],
   globals: [
     // Globals werden in WP-05 hinzugefügt
   ],

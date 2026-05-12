@@ -1,0 +1,19 @@
+meta {
+  name: Fetch specific Product Category by slug
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}:{{port}}/api/product-categories?where[slug][equals]=toy
+  body: none
+  auth: inherit
+}
+
+params:query {
+  where[slug][equals]: toy
+}
+
+settings {
+  encodeUrl: true
+}

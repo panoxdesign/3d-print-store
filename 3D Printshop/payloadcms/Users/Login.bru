@@ -1,0 +1,22 @@
+meta {
+  name: Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}:{{port}}/api/users/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "pk@akfit.de",
+    "password": "password"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

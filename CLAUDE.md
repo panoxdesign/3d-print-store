@@ -1,5 +1,9 @@
 # Panox Design — Claude Code Guide
 
+## Allgemein
+
+- Verlasse nie den Plan Modus von alleine, warte immer auf meine Zustimmung und bis die Planung vollständig beendet ist.
+
 ## Tech Stack
 
 - **Framework**: Next.js 15 (App Router) + Payload CMS 3
