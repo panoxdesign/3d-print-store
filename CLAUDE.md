@@ -8,6 +8,14 @@
 - **Styling**: Tailwind CSS v4 + Radix UI
 - **Testing**: Vitest (unit), Playwright (e2e)
 
+## Code Style
+
+- Verwende wenn möglich immer Named Exports
+- Verwende wenn möglich Server Actions, statt API Routes
+- API Routes sollen im Ordner app/api platziert werden
+- Verwende 2 Leerzeichen zur einrückung
+- Verwende einfache Anführungszeichen '|' statt doppelte "|"
+
 ## Entwicklungsumgebung starten
 
 ### 1. Datenbank starten (PostgreSQL via Docker)
@@ -47,6 +55,7 @@ npm run generate:importmap   # Payload Importmap neu generieren
 Kopie von `.env.example` → `.env.local`. Die Dev-Werte (Mock-Stripe, Mock-Mail) sind bereits in `.env.local` eingetragen.
 
 Pflichtfelder:
+
 - `DATABASE_URI` — PostgreSQL Connection String
 - `PAYLOAD_SECRET` — min. 32 Zeichen, beliebiger Secret-String
 - `NEXT_PUBLIC_SITE_URL` — Base URL der App

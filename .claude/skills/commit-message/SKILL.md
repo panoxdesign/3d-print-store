@@ -15,6 +15,8 @@ Es soll sich strikt an conventional commits gehalten werden.
 
 ## Typ
 
+Verwende nur die unten aufgelisteten Typen:
+
 - **feat**: Wenn ein neues Feature hinzugefügt wird
 - **fix**: Wenn ein bugfix hinzugefügt wird
 - **doc**: Wenn nur die Dokumentation bearbeitet/hinzugefügt wird.
