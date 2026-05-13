@@ -1,0 +1,30 @@
+meta {
+  name: Delete Blog Category
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{host}}:{{port}}/api/blog-categories/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+script:pre-request {
+  const response = await bru.runRequest("payloadcms/Users/Login");
+  if (response.status === 200) {
+    const data = response.data;
+    bru.setVar("authToken", data.token);
+    console.log("Login successful, token saved");
+  } else {
+    console.error("Login failed:", response.statusText);
+  }
+}
+
+settings {
+  encodeUrl: true
+}

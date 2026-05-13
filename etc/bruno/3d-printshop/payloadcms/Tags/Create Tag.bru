@@ -1,0 +1,36 @@
+meta {
+  name: Create Tag
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}:{{port}}/api/tags
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+body:json {
+  {
+    "name": "3D Druck"
+  }
+}
+
+script:pre-request {
+  const response = await bru.runRequest("payloadcms/Users/Login");
+  if (response.status === 200) {
+    const data = response.data;
+    bru.setVar("authToken", data.token);
+    console.log("Login successful, token saved");
+  } else {
+    console.error("Login failed:", response.statusText);
+  }
+}
+
+settings {
+  encodeUrl: true
+}

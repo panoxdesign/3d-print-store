@@ -1,0 +1,40 @@
+meta {
+  name: Create User
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}:{{port}}/api/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+body:json {
+  {
+    "email": "user@example.com",
+    "password": "password123",
+    "role": "customer",
+    "firstName": "Max",
+    "lastName": "Mustermann"
+  }
+}
+
+script:pre-request {
+  const response = await bru.runRequest("payloadcms/Users/Login");
+  if (response.status === 200) {
+    const data = response.data;
+    bru.setVar("authToken", data.token);
+    console.log("Login successful, token saved");
+  } else {
+    console.error("Login failed:", response.statusText);
+  }
+}
+
+settings {
+  encodeUrl: true
+}

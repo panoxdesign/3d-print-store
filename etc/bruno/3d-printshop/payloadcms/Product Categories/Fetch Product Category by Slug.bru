@@ -1,0 +1,19 @@
+meta {
+  name: Fetch Product Category by Slug
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}:{{port}}/api/product-categories
+  body: none
+  auth: inherit
+}
+
+params:query {
+  where[slug][equals]: dekoration-kunst
+}
+
+settings {
+  encodeUrl: true
+}

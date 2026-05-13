@@ -1,0 +1,37 @@
+meta {
+  name: Update Media
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{host}}:{{port}}/api/media/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+body:json {
+  {
+    "alt": "Aktualisierter Alt-Text",
+    "caption": "Optionale Bildunterschrift"
+  }
+}
+
+script:pre-request {
+  const response = await bru.runRequest("payloadcms/Users/Login");
+  if (response.status === 200) {
+    const data = response.data;
+    bru.setVar("authToken", data.token);
+    console.log("Login successful, token saved");
+  } else {
+    console.error("Login failed:", response.statusText);
+  }
+}
+
+settings {
+  encodeUrl: true
+}

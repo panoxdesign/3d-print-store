@@ -1,0 +1,19 @@
+meta {
+  name: Fetch Blog Category by Slug
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}:{{port}}/api/blog-categories
+  body: none
+  auth: inherit
+}
+
+params:query {
+  where[slug][equals]: news
+}
+
+settings {
+  encodeUrl: true
+}
