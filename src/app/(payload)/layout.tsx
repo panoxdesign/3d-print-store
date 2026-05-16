@@ -2,12 +2,13 @@ import '@payloadcms/next/css'
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts'
 import config from '@payload-config'
 import React from 'react'
+import type { ServerFunctionClient } from 'payload'
 
 import { importMap } from './admin/importMap.js'
 
 export { metadata } from '@payloadcms/next/layouts'
 
-const serverFunction = async function (args: Parameters<typeof handleServerFunctions>[0]) {
+const serverFunction: ServerFunctionClient = async function (args) {
   'use server'
   return handleServerFunctions({ ...args, config, importMap })
 }
